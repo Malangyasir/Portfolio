@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Yasir | Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Mohammed Yasir, a Full Stack Developer & UI/UX Designer building premium, scalable digital experiences.">
+
+  <!-- Font and Icons -->
+  <link rel="icon" type="image/png" href="assets/img/branding/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" type="text/css" />
+
+  <!-- GSAP & Three.js CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+  <!-- 3D Pre-loader -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo-wrapper">
+        <img src="assets/img/branding/logo.png" alt="Yasir Logo" class="loader-logo">
+      </div>
+      <div class="loader-stats">
+        <span class="loader-percent">00</span>
+        <span class="loader-label">INITIALIZING...</span>
+      </div>
+      <div class="loader-progress-track">
+        <div class="loader-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo-link">
+        <span class="logo-text">PORTFOLIO<span class="accent">.</span></span>
+      </a>
+      <ul id="sidemenu" class="nav-links">
+        <li><a href="#home" class="nav-link nav-active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Tech Stack</a></li>
+        <li><a href="#projects" class="nav-link">Work</a></li>
+        <li><a href="#contact" class="nav-link">Hire Me</a></li>
+        <div class="nav-indicator"></div>
+        <i class="fa-solid fa-xmark close-menu" onclick="closemenu()"></i>
+      </ul>
+      <i class="fa-solid fa-bars open-menu" onclick="openmenu()"></i>
+    </div>
+  </nav>
+
+  <!-- IMPORTANT: main-content wrapper handles SPA pages -->
+  <main class="main-content">
+
+    <!-- PAGE 1: HERO SECTION -->
+    <section class="section hero page-section active-page" id="home">
+      <div class="hero-content">
+        <p class="subtitle animate-hero">I Code 👨‍💻 • I Design 🎨 • I Build Intelligent Experiences 🤖</p>
+        <h1 class="animate-hero">Hi, I'm <span class="accent">Mohammed Yasir</span></h1>
+        <h2 class="animate-hero">Full Stack Engineer <span class="divider">&times;</span> UI/UX Designer</h2>
+        <p class="hero-desc animate-hero">I build scalable web applications and craft intuitive, premium user
+          experiences. Specializing in the MERN stack with a relentless focus on performance, aesthetics, and modern
+          design principles.</p>
+
+        <div class="hero-actions animate-hero">
+          <a href="#contact" class="btn btn-primary">Let's Talk <i class="fas fa-arrow-right"></i></a>
+          <div class="hero-socials">
+            <a href="https://github.com/malangyasir" target="_blank" aria-label="GitHub"><i
+                class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/mohammed-yasar" target="_blank" aria-label="LinkedIn"><i
+                class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/_md.yasar_07/" target="_blank" aria-label="Instagram"><i
+                class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-code-wrapper animate-hero-img">
+        <div class="code-window glass-card tilt-card">
+          <div class="code-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-title">engineer.js</span>
+          </div>
+          <pre><code class="code-content">
+<span class="token-keyword">const</span> <span class="token-variable">developer</span> <span class="token-operator">=</span> {
+  <span class="token-property">name</span>: <span class="token-string">'Mohammed Yasir'</span>,
+  <span class="token-property">role</span>: <span class="token-string">'Full Stack Engineer'</span>,
+  <span class="token-property">skills</span>: [<span class="token-string">'React'</span>, <span class="token-string">'Node.js'</span>, <span class="token-string">'UI/UX'</span>],
+  <span class="token-property">architecture</span>: <span class="token-string">'Scalable & Clean'</span>,
+  <span class="token-method">build</span>: <span class="token-keyword">function</span>() {
+    <span class="token-keyword">return</span> <span class="token-keyword">this</span>.<span class="token-property">architecture</span>;
+  }
+};
+
+<span class="token-variable">developer</span>.<span class="token-method">build</span>();<span class="cursor">_</span>
+          </code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT SECTION -->
+    <section class="section page-section" id="about">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">01 // Background</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text glass-card fade-up">
+          <div class="about-profile-img-container">
+            <img src="assets/img/profile/profile.jpg" alt="Mohammed Yasar" class="about-profile-img">
+          </div>
+          <p>
+            I am a passionate Full Stack Developer and Designer with a deep appreciation for clean architecture and
+            state-of-the-art UI/UX. Starting my journey in front-end design, I naturally evolved into full-stack
+            development to take full ownership of the products I build.
+          </p>
+          <p>
+            With extensive experience across the MERN stack and an expanding proficiency in Java & Spring Boot, my goal
+            is always the same: solving complex problems through elegant code and intuitive interfaces. Beyond code, I
+            obsess over system performance, micro-interactions, and visual harmony.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item tilt-card">
+              <h3>2+</h3>
+              <span>Years Experience</span>
+            </div>
+            <div class="stat-item tilt-card">
+              <h3>10+</h3>
+              <span>Impactful Projects</span>
+            </div>
+            <div class="stat-item tilt-card">
+              <h3>100%</h3>
+              <span>Client Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-tabs fade-up">
+          <div class="tab-header">
+            <button class="tab-btn active" onclick="opentab('Experience', event)">Experience</button>
+            <button class="tab-btn" onclick="opentab('Education', event)">Education</button>
+            <button class="tab-btn" onclick="opentab('Certifications', event)">Certifications</button>
+          </div>
+
+          <div class="tab-content active" id="Experience">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>Freelance UI/UX Designer <span class="accent"> - Fiverr</span></h4>
+              <span class="timeline-date">May 2024 – Present</span>
+              <p>Designing high-fidelity prototypes and implementing pixel-perfect interfaces. Specializing in Figma to
+                Code workflows.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>Junior Front-End Developer <span class="accent">- AspiraSys Inc</span></h4>
+              <span class="timeline-date">June 2024 – Present</span>
+              <p>Developing robust, scalable web front-ends and integrating REST APIs for complex business logic.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>AI/ML & Robotics Intern <span class="accent">- Intel Unnati CIIC</span></h4>
+              <span class="timeline-date">July 2024</span>
+              <p>Applied machine learning fundamentals and IIoT integrations.</p>
+            </div>
+          </div>
+
+          <div class="tab-content" id="Education">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>B.Sc. Computer Science</h4>
+              <span class="timeline-date">2022 - 2025</span>
+              <p>C. Abdul Hakeem (Autonomous) College</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>Higher Secondary</h4>
+              <span class="timeline-date">2016 - 2022</span>
+              <p>Islamiah Higher Secondary School</p>
+            </div>
+          </div>
+
+          <div class="tab-content" id="Certifications">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>Machine Learning</h4>
+              <span class="timeline-date">SimpliLearn (Jan 2025)</span>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h4>Introduction To Cyber Security</h4>
+              <span class="timeline-date">SimpliLearn (Jan 2025)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SKILLS SECTION (NEW 3D DESIGN) -->
+    <section class="section page-section" id="skills">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">02 // Technologies</span>
+        <h2 class="section-title">Tech Stack Proficiency</h2>
+      </div>
+
+      <div class="skills-grid-3d fade-up">
+        <!-- HTML & CSS -->
+        <div class="skill-card-3d tilt-card skill-html" data-percent="95">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-html5"></i>
+            </div>
+            <span>HTML5 & CSS3</span>
+            <span class="percent-text">95%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-card-3d tilt-card skill-js" data-percent="90">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-js"></i>
+            </div>
+            <span>JavaScript (ES6+)</span>
+            <span class="percent-text">90%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- React & Next.js -->
+        <div class="skill-card-3d tilt-card skill-react" data-percent="85">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-react"></i>
+            </div>
+            <span>React & Next.js</span>
+            <span class="percent-text">85%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Node.js -->
+        <div class="skill-card-3d tilt-card skill-node" data-percent="80">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-node-js"></i>
+            </div>
+            <span>Node.js & Express</span>
+            <span class="percent-text">80%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- MongoDB & SQL -->
+        <div class="skill-card-3d tilt-card skill-mongodb" data-percent="85">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fas fa-database"></i>
+            </div>
+            <span>MongoDB & SQL</span>
+            <span class="percent-text">85%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Java & Spring -->
+        <div class="skill-card-3d tilt-card skill-java" data-percent="75">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-java"></i>
+            </div>
+            <span>Java & Spring</span>
+            <span class="percent-text">75%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Figma -->
+        <div class="skill-card-3d tilt-card skill-figma" data-percent="92">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fab fa-figma"></i>
+            </div>
+            <span>Figma (UI/UX)</span>
+            <span class="percent-text">92%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Firebase -->
+        <div class="skill-card-3d tilt-card skill-firebase" data-percent="80">
+          <div class="skill-card-header">
+            <div class="skill-icon-wrapper">
+              <i class="fas fa-fire"></i>
+            </div>
+            <span>Firebase</span>
+            <span class="percent-text">80%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: PROJECTS SECTION -->
+    <section class="section page-section" id="projects">
+      <div class="section-header fade-up">
+        <span class="section-subtitle">03 // Portfolio</span>
+        <h2 class="section-title">Selected Work</h2>
+      </div>
+
+      <div class="project-filters-nav fade-up">
+        <button class="filter-btn-nav active" data-filter="all">All Projects</button>
+        <button class="filter-btn-nav" data-filter="web">Websites</button>
+        <button class="filter-btn-nav" data-filter="design">UI/UX Design (Figma)</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card glass-card fade-up tilt-card" data-category="web">
+          <div class="project-img-wrapper">
+            <img src="assets/img/projects/disney_clone_ai.png" alt="Disney+ Clone"
+              onerror="this.src='https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop'">
+            <div class="project-overlay">
+              <a href="https://malangyasir.github.io/disney-clone/" target="_blank" class="btn btn-outline">Live Demo <i
+                  class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>React</span><span>CSS</span><span>API</span></div>
+            <h3>Disney+ Platform Clone</h3>
+            <p>An immersive media streaming platform featuring dynamic content carousels, authentic UI replication, and
+              smooth transitions.</p>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up tilt-card" data-category="web">
+          <div class="project-img-wrapper">
+            <img src="assets/img/projects/ecommerce_store_ai.png" alt="E-Commerce"
+              onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1000&auto=format&fit=crop'">
+            <div class="project-overlay">
+              <a href="https://e-combyyas.netlify.app/" target="_blank" class="btn btn-outline">Live Demo <i
+                  class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>MERN</span><span>Stripe</span><span>Redux</span></div>
+            <h3>Modern E-Commerce Store</h3>
+            <p>A full-featured digital storefront with real-time cart management, dynamic product filtering, and secure
+              checkout integration.</p>
+          </div>
+        </div>
+        <div class="project-card glass-card fade-up tilt-card" data-category="web">
+          <div class="project-img-wrapper">
+            <img src="assets/img/projects/aliendoc_v2.png" alt="Aliens Document Clearing PRO Services IN Dubai"
+              onerror="this.src='https://images.unsplash.com/photo-1634733355611-66795f9c4f1c?q=80&w=1000&auto=format&fit=crop'">
+            <div class="project-overlay">
+              <a href="https://aliens.ae/" target="_blank" class="btn btn-outline">Live Demo <i
+                  class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>JavaScript</span><span>Next.js</span><span>Tailwind</span></div>
+            <h3>Aliens Document Clearing Services</h3>
+            <p>A streamlined platform designed to simplify business setup, visa processing, and document clearance with
+              fast, reliable, and user-friendly digital solutions.</p>
+          </div>
+        </div>
+        <div class="project-card glass-card fade-up tilt-card" data-category="web">
+          <div class="project-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1581244276891-8bb499f0fbdc?q=80&w=1000&auto=format&fit=crop"
+              alt="Sparkflow Home & Business Services"
+              onerror="this.src='https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=1000&auto=format&fit=crop'">
+            <div class="project-overlay">
+              <a href="https://sparkflowuae.com/" target="_blank" class="btn btn-outline">Live Demo <i
+                  class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Wordpress</span><span>Elementor</span><span>PHP</span></div>
+            <h3>Sparkflow</h3>
+            <p>Professional, Reliable Services for Every Home & Business.</p>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up tilt-card" data-category="design">
+          <div class="project-img-wrapper">
+            <img src="assets/img/projects/saas_dashboard_ai.png" alt="SaaS Dashboard"
+              onerror="this.src='https://images.unsplash.com/photo-1581291518857-4e27b48fc1b9?q=80&w=1000&auto=format&fit=crop'">
+            <div class="project-overlay">
+              <a href="https://www.figma.com/design/VTyLdjCf3QX2MDHezxPbJN/Sfwebsolution-redesign?node-id=409-1213&t=24o6phTWteYsK7g5-1"
+                target="_blank" class="btn btn-outline">View Design <i class="fab fa-figma"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span>Figma</span><span>UI/UX</span><span>Prototyping</span></div>
+            <h3>SaaS Web Redesign</h3>
+            <p>Comprehensive UI/UX overhaul for a cloud SaaS product. Focus on cognitive ergonomics, premium aesthetic,
+              and conversion optimization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT SECTION -->
+    <section class="section page-section" id="contact">
+      <div class="contact-container glass-card fade-up">
+        <div class="contact-content">
+          <span class="section-subtitle">04 // Get In Touch</span>
+          <h2 class="section-title" style="margin-left:0; text-align:left;">Let's build something extraordinary.</h2>
+          <p class="contact-text">Currently open for new opportunities and freelance projects. Whether you have a
+            question or just want to say hi, my inbox is always open.</p>
+
+          <div class="contact-methods">
+            <a href="mailto:malangmohammedyasir@gmail.com" class="contact-method">
+              <i class="fas fa-envelope"></i> malangmohammedyasir@gmail.com
+            </a>
+            <a href="tel:+971566154977" class="contact-method">
+              <i class="fas fa-phone"></i> +971 56 615 4977
+            </a>
+          </div>
+
+          <a href="assets/docs/yasir-cv.pdf" download class="btn btn-primary cv-btn-large">
+            Download Resume <i class="fas fa-download"></i>
+          </a>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <input type="text" id="name" name="name" required placeholder=" " />
+              <label for="name">Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" required placeholder=" " />
+              <label for="email">Email</label>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+              <label for="message">Message</label>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">Send Message <i
+                class="fas fa-paper-plane"></i></button>
+            <p id="status" class="form-status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <a href="#home" class="logo-link">
+        <span class="logo-text">PORTFOLIO<span class="accent">.</span></span>
+      </a>
+      <p class="copyright">&copy; <span id="year"></span> Mohammed Yasir. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="https://github.com/malangyasir" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/mohammed-yasar" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://x.com/Malang_yasar07" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>
